@@ -16,6 +16,8 @@ from .routes import companies, config, data, export, health, jobs, runs, setting
 from .security import LocalOnlyMiddleware
 
 
+import utils.transport
+import utils.session
 @asynccontextmanager
 async def _lifespan(_: FastAPI) -> AsyncIterator[None]:
     ensure_env_file()  # Settings writes to .env, so it must exist whenever the server is up
